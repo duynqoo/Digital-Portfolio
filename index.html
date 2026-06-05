@@ -1,0 +1,434 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Digital Portfolio | Nguyễn Anh Duy</title>
+    <style>
+        :root {
+            --primary-color: #1e3a8a;
+            --secondary-color: #3b82f6;
+            --accent-color: #f43f5e;
+            --bg-color: #f8fafc;
+            --card-bg: #ffffff;
+            --text-main: #0f172a;
+            --text-muted: #475569;
+            --border-radius: 12px;
+            --shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.05);
+        }
+
+        * {
+            box-sizing: border-box;
+            margin: 0;
+            padding: 0;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        body {
+            background-color: var(--bg-color);
+            color: var(--text-main);
+            line-height: 1.6;
+            padding: 0;
+        }
+
+        .container {
+            max-width: 1000px;
+            margin: 0 auto;
+            padding: 40px 20px;
+        }
+
+        /* HEADER */
+        header {
+            text-align: center;
+            margin-bottom: 40px;
+            padding-bottom: 20px;
+            border-bottom: 3px solid var(--secondary-color);
+        }
+
+        .logo-title {
+            font-size: 32px;
+            font-weight: 800;
+            color: var(--primary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .subtitle-course {
+            font-size: 16px;
+            color: var(--text-muted);
+            font-weight: 600;
+            margin-top: 5px;
+        }
+
+        /* SECTION COMMON */
+        .section-title {
+            font-size: 22px;
+            color: var(--primary-color);
+            margin: 35px 0 20px 0;
+            padding-left: 12px;
+            border-left: 5px solid var(--secondary-color);
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        /* 1. TRANG GIỚI THIỆU */
+        .profile-container {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            margin-bottom: 30px;
+        }
+
+        .profile-header h2 {
+            font-size: 26px;
+            color: var(--primary-color);
+            margin-bottom: 4px;
+        }
+
+        .profile-major {
+            font-size: 16px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            margin-bottom: 15px;
+        }
+
+        .info-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 15px;
+            background: #f1f5f9;
+            padding: 20px;
+            border-radius: 8px;
+            margin-top: 20px;
+        }
+
+        .info-item strong {
+            color: #1e293b;
+            display: block;
+            font-size: 13px;
+            text-transform: uppercase;
+            margin-bottom: 2px;
+        }
+
+        .info-item span {
+            font-size: 15px;
+            color: var(--text-main);
+        }
+
+        /* 2. TRANG DỰ ÁN (DANH SÁCH BÀI TẬP) */
+        .projects-list {
+            display: flex;
+            flex-direction: column;
+            gap: 25px;
+        }
+
+        .project-row {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 26px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+            position: relative;
+        }
+
+        .project-row::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 6px;
+            background-color: var(--secondary-color);
+            border-top-left-radius: var(--border-radius);
+            border-bottom-left-radius: var(--border-radius);
+        }
+
+        .project-row h3 {
+            font-size: 18px;
+            color: var(--primary-color);
+            margin-bottom: 12px;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+        }
+
+        .project-tag {
+            font-size: 12px;
+            background: #eff6ff;
+            color: #1e40af;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-weight: 600;
+        }
+
+        .project-meta {
+            font-size: 14px;
+            background: #f8fafc;
+            padding: 12px 15px;
+            border-radius: 6px;
+            margin-bottom: 12px;
+            border-left: 3px solid #cbd5e1;
+        }
+
+        .project-meta strong {
+            color: #27272a;
+            display: block;
+            margin-bottom: 4px;
+        }
+
+        .project-desc {
+            font-size: 14px;
+            color: var(--text-main);
+            text-align: justify;
+            margin-bottom: 10px;
+        }
+        
+        .project-detail-list {
+            font-size: 14px;
+            color: var(--text-muted);
+            margin-left: 20px;
+            margin-bottom: 12px;
+        }
+        
+        .project-detail-list li {
+            margin-bottom: 6px;
+        }
+
+        .project-link-placeholder {
+            margin-top: 15px;
+            font-size: 13px;
+            color: var(--secondary-color);
+            font-weight: 600;
+            word-break: break-all;
+            background: #f0fdf4;
+            padding: 8px 12px;
+            border-radius: 6px;
+            border: 1px dotted #bbf7d0;
+        }
+
+        /* 3. TRANG TỔNG KẾT */
+        .summary-box {
+            background: var(--card-bg);
+            border-radius: var(--border-radius);
+            padding: 30px;
+            box-shadow: var(--shadow);
+            border: 1px solid #e2e8f0;
+        }
+
+        .summary-block {
+            margin-bottom: 20px;
+        }
+
+        .summary-block:last-child {
+            margin-bottom: 0;
+        }
+
+        .summary-block h4 {
+            font-size: 16px;
+            color: var(--primary-color);
+            margin-bottom: 8px;
+            font-weight: 700;
+        }
+
+        .summary-block p {
+            font-size: 14px;
+            color: var(--text-muted);
+            text-align: justify;
+        }
+
+        /* FOOTER */
+        footer {
+            margin-top: 50px;
+            text-align: center;
+            padding-top: 20px;
+            border-top: 1px solid #e2e8f0;
+            font-size: 13px;
+            color: var(--text-muted);
+        }
+
+        @media print {
+            body {
+                background-color: #ffffff;
+                -webkit-print-color-adjust: exact;
+                print-color-adjust: exact;
+            }
+            .container {
+                padding: 20px 0;
+            }
+            .project-row {
+                page-break-inside: avoid;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="container">
+        
+        <!-- TIÊU ĐỀ CHÍNH -->
+        <header>
+            <div class="logo-title">Digital Portfolio</div>
+            <div class="subtitle-course">Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</div>
+        </header>
+
+        <!-- PHẦN 1: TRANG GIỚI THIỆU -->
+        <div class="section-title">1. Trang Giới Thiệu</div>
+        <div class="profile-container">
+            <div class="profile-header">
+                <h2>Nguyễn Anh Duy</h2>
+                <div class="profile-major">Mã số sinh viên: 25020086 | Lớp: K70I – IT1 - UET – VNU</div>
+            </div>
+            <p class="project-desc" style="color: var(--text-muted);">
+                Chào thầy cô và các bạn, đây là Portfolio Kỹ thuật số cá nhân của em. Website này được xây dựng dưới dạng Single-Page tinh gọn nhằm tổng hợp, hệ thống hóa toàn bộ chuỗi sản phẩm bài tập thực hành, kiến thức cốt lõi và năng lực số mà em đã tích lũy xuyên suốt học phần. Qua đó phản ánh chân thực tiến trình tiếp cận công nghệ mới, ứng dụng Trí tuệ nhân tạo (AI) một cách khoa học, sáng tạo, hiệu quả và có trách nhiệm của một sinh viên Công nghệ Thông tin.
+            </p>
+            
+            <div class="info-grid">
+                <div class="info-item">
+                    <strong>Ngành học chuyên ngành</strong>
+                    <span>Công nghệ Thông tin (IT) - Trường Đại học Công nghệ, ĐHQGHN</span>
+                </div>
+                <div class="info-item">
+                    <strong>Sở thích cá nhân</strong>
+                    <span>Chơi cờ vua, lập trình thi đấu, nghe nhạc, bàn phím cơ</span>
+                </div>
+                <div class="info-item">
+                    <strong>Mục tiêu học tập học phần</strong>
+                    <span>Làm chủ các công cụ làm việc số và tối ưu hóa tư duy tương tác hiệu quả, an toàn với AI</span>
+                </div>
+                <div class="info-item">
+                    <strong>Mục tiêu của Portfolio</strong>
+                    <span>Số hóa và lưu trữ minh chứng khoa học, đóng vai trò công cụ giới thiệu năng lực số tương lai</span>
+                </div>
+            </div>
+        </div>
+
+        <!-- PHẦN 2: TRANG DỰ ÁN BÀI TẬP -->
+        <div class="section-title">2. Trang Dự Án Bài Tập Thành Phần</div>
+        <div class="projects-list">
+            
+            <!-- BÀI 1 -->
+            <div class="project-row">
+                <h3>
+                    <span>Bài Tập 1: Thực hành Hệ thống tệp tin và File Explorer cơ bản</span>
+                    <span class="project-tag">Bài tập 1</span>
+                </h3>
+                <div class="project-meta">
+                    <strong>Yêu cầu kỹ thuật:</strong> Làm quen và làm chủ các thao tác điều hướng File Explorer, quản lý vòng đời tệp tin, tổ chức cấu trúc thư mục logic, thực hiện sao chép/di chuyển dữ liệu hệ thống an toàn, khôi phục và xóa dữ liệu vĩnh viễn trên Windows.
+                </div>
+                <p class="project-desc">Em đã thực hiện đầy đủ chuỗi 12 bước thao tác chuẩn hóa không gian lưu trữ dữ liệu trên máy tính cá nhân. Việc làm quen với các phím tắt hệ thống và cơ chế lưu trữ phân cấp giúp tối ưu hóa đáng kể tốc độ quản lý file mã nguồn lập trình, tránh nhầm lẫn dữ liệu và hình thành tư duy sắp xếp thư mục dự án CNTT ngăn nắp, khoa học ngay từ ban đầu.</p>
+                <ul class="project-detail-list">
+                    <li>Thực hành sử dụng phím tắt `Windows + E` để kích hoạt nhanh File Explorer, truy cập vùng lưu trữ không phải ổ hệ thống (ổ D: hoặc ổ E:) hoặc thư mục Documents để tổ chức dữ liệu.</li>
+                    <li>Khởi tạo thư mục gốc học tập chuẩn hóa mang tên `ThucHanh_NguyenAnh Duy` và tạo tệp tin văn bản `GhiChu.txt`.</li>
+                    <li>Thực hiện các thao tác đổi tên thành `GhiChuQuanTrong.txt`, tổ chức thư mục con `TaiLieu` và áp dụng kỹ thuật Copy/Paste (`Ctrl + C`/`Ctrl + V`) để nhân bản dữ liệu dự phòng.</li>
+                    <li>Thực hành kỹ thuật Di chuyển tệp tin (`Cut & Paste` với `Ctrl + X`), quản lý xóa tệp tin vào Recycle Bin và ứng dụng tổ hợp phím nâng cao `Shift + Delete` để xóa vĩnh viễn tệp `DiChuyen.txt` khỏi hệ thống, đồng thời khôi phục lại tệp từ Thùng rác bằng lệnh Restore về vị trí ban đầu.</li>
+                </ul>
+                <div class="project-link-placeholder">🔗 Đường dẫn minh chứng Drive: https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx</div>
+            </div>
+
+            <!-- BÀI 2 -->
+            <div class="project-row">
+                <h3>
+                    <span>Bài Tập 2: Phát triển kỹ năng sử dụng AI có trách nhiệm và đạo đức</span>
+                    <span class="project-tag">Bài tập 2</span>
+                </h3>
+                <div class="project-meta">
+                    <strong>Yêu cầu kỹ thuật:</strong> Nghiên cứu và phân tích sâu sắc hướng dẫn sử dụng AI trong học thuật của Trường Đại học Công nghệ (UET-VNU), so sánh với chuẩn quốc tế, và thiết lập bộ nguyên tắc đạo đức cá nhân khi kết hợp AI vào giải quyết nhiệm vụ bài luận học thuật thực tế.
+                </div>
+                <p class="project-desc">Em đã tiến hành mổ xẻ chính sách liêm chính học thuật hiện hành của nhà trường. Kết hợp sử dụng AI làm trợ lý khai phóng tư duy (brainstorming) cho bài luận thực tế về "Tác động của ô nhiễm nhựa đối với hệ sinh thái biển Việt Nam", qua đó thiết lập một quy trình làm việc minh bạch: kiểm chứng thông tin, cá nhân hóa văn phong và trích dẫn chuẩn hóa nhằm ngăn chặn hoàn toàn việc đạo văn hay lười tư duy sâu.</p>
+                <ul class="project-detail-list">
+                    <li>Tóm tắt chính sách UET: Cho phép sử dụng AI hỗ trợ tìm kiếm ý tưởng, sửa lỗi ngữ pháp; nghiêm cấm sao chép nguyên văn không chỉnh sửa (coi là vi phạm liêm chính); yêu cầu mô tả rõ công cụ, mục đích và prompt sử dụng ở phụ lục.</li>
+                    <li>Nhật ký tương tác: Thiết kế Prompt 1 để lập dàn ý bài luận chi tiết 5 phần; dùng Prompt 2 yêu cầu trích xuất số liệu rác thải nhựa (0.28 - 0.73 triệu tấn/năm từ World Bank & IUCN).</li>
+                    <li>Quy trình tích hợp: Đối chiếu số liệu của AI trực tiếp với cổng thông tin Bộ Tài nguyên và Môi trường để đảm bảo độ chính xác; viết lại toàn bộ phần "sinh kế ngư dân vùng biển miền Trung" dựa trên thực tế địa phương nhằm loại bỏ văn phong sáo rỗng của máy.</li>
+                    <li>Ban hành bộ 6 nguyên tắc cá nhân: Trung thực (khai báo rõ ràng) - Kiểm chứng (đối chiếu nguồn 100%) - Con người là trung tâm (lập luận của bản thân) - Bảo mật (không up dữ liệu nhạy cảm) - Đóng góp (nâng chất lượng, không lười biếng) - Cập nhật (làm chủ công nghệ). Đính kèm mô tả sơ đồ infographic 3 cột trụ: Input thông minh -> Xử lý trách nhiệm -> Output minh bạch.</li>
+                </ul>
+                <div class="project-link-placeholder">🔗 Đường dẫn minh chứng Drive: https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx</div>
+            </div>
+
+            <!-- BÀI 3 -->
+            <div class="project-row">
+                <h3>
+                    <span>Bài Tập 3: Sáng tạo nội dung số toàn diện với Generative AI</span>
+                    <span class="project-tag">Bài tập 3</span>
+                </h3>
+                <div class="project-meta">
+                    <strong>Yêu cầu kỹ thuật:</strong> Ứng dụng các công cụ AI tạo sinh đa phương thức (Text-to-Text, Text-to-Image) để xây dựng bộ nội dung truyền thông hoàn chỉnh cho dự án chiến dịch quảng bá sản phẩm "Cà phê Di sản" của thương hiệu giả định Heritage Coffee.
+                </div>
+                <p class="project-desc">Em đã thử nghiệm giới hạn của các mô hình AI trong việc thấu hiểu ngôn ngữ tự nhiên và thẩm mỹ thị giác. Bằng cách điều phối Google Gemini để xây dựng sườn bài viết dài 1500 từ và sử dụng DALL-E 3 tạo sinh hình ảnh minh họa độc bản, em đã kết hợp hoàn hảo giữa năng lực công nghệ và óc biên tập thủ công của con người để tạo ra sản phẩm truyền thông đạt chuẩn báo chí.</p>
+                <ul class="project-detail-list">
+                    <li>Giai đoạn tạo văn bản với Google Gemini: Sử dụng prompt nhập vai Chuyên gia Content Marketing để lên dàn ý 3 phần (nguồn gốc Tây Nguyên, rang xay thủ công kết hợp hiện đại, trải nghiệm khách hàng) và đề xuất bộ tiêu đề gợi hình đầy cảm xúc như "Giọt đắng từ đại ngàn", "Hơi thở của đất trong từng hạt cà phê". Tinh chỉnh thủ công để bổ sung kiến thức sâu về giống hạt Robusta, Arabica Cầu Đất, xóa bỏ các từ ngữ quảng cáo đại trà.</li>
+                    <li>Giai đoạn tạo ảnh với DALL-E 3 (ChatGPT): Thiết kế prompt đặc tả nghệ thuật về chân dung người nông dân lớn tuổi nâng niu hạt cà phê chín đỏ trên đôi tay chai sạn, mờ sương sớm Đà Lạt theo phong cách National Geographic. Tiến hành so sánh đối chứng với Bing Image Creator và Midjourney để đánh giá khả năng duy trì cấu trúc vật lý chính xác của DALL-E 3.</li>
+                    <li>Giai đoạn hỗ trợ thiết kế nâng cao: Tải các tài nguyên ảnh lên Canva Magic Studio, sử dụng tính năng Magic Media thiết kế hệ thống icon đồng bộ tối giản (máy rang, ly cà phê), dùng Magic Write cô đọng văn bản và đồng bộ bảng màu nâu trầm - xanh lá đặc trưng cho thương hiệu.</li>
+                </ul>
+                <div class="project-link-placeholder">🔗 Đường dẫn minh chứng Drive: https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx</div>
+            </div>
+
+            <!-- BÀI 4 -->
+            <div class="project-row">
+                <h3>
+                    <span>Bài Tập 4: Vận dụng công cụ cộng tác trực tuyến trong quản lý dự án nhóm</span>
+                    <span class="project-tag">Bài tập 4</span>
+                </h3>
+                <div class="project-meta">
+                    <strong>Yêu cầu kỹ thuật:</strong> Áp dụng tư duy quản trị hiện đại và bộ công cụ đám mây đồng bộ nhằm số hóa điều phối tiến độ, phân tách nhiệm vụ và quản trị rủi ro giao tiếp cho dự án thực tế "Chiến dịch Truyền thông Tình nguyện Hè 2026" dưới vai trò Trưởng nhóm Nội dung (Content Leader).
+                </div>
+                <p class="project-desc">Em đã ứng dụng triệt để hệ sinh thái Trello, Google Docs, Google Drive và Messenger để thiết lập luồng công việc Agile/Kanban thời gian thực. Việc số hóa toàn diện giúp loại bỏ hoàn toàn tình trạng trôi tin nhắn, xung đột phiên bản file dữ liệu, tối ưu năng suất làm việc nhóm từ xa và lưu trữ minh chứng đóng góp một cách minh bạch tuyệt đối.</p>
+                <ul class="project-detail-list">
+                    <li>Quản lý tiến độ trên Trello: Chia nhỏ mục tiêu dự án thành các thẻ task chi tiết như "Lên kế hoạch nội dung tuần 1", "Thiết kế bộ nhận diện", "Phê duyệt bài đăng". Điều phối luồng di chuyển trạng thái trực quan từ To Do -> Doing -> Done và đính kèm link tài liệu trực tiếp vào thẻ.</li>
+                    <li>Soạn thảo đồng thời trên Google Docs: Chịu trách nhiệm trực tiếp viết mục "Chiến lược nội dung" và "Thông điệp chủ đạo". Sử dụng tính năng Comment để thảo luận trực tiếp và rà soát Version History nhằm quản lý chặt chẽ các phiên bản đóng góp của thành viên nhóm.</li>
+                    <li>Tổ chức lưu trữ khoa học trên Google Drive: Thiết lập cấu trúc cây thư mục phân cấp rõ ràng gồm các folder con mã hóa: `01_DanhSachNhaTaiTro`, `02_AnhVaVideoDinhKem`, `03_PhanChiaNhiemVu`, `04_KeHoachVaChienLuoc`. Đồng thời áp dụng quy chuẩn đặt tên file nghiêm ngặt: `NgàyGiờChỉnhSửa_TênFile_PhiênBản`.</li>
+                    <li>Giải quyết thách thức thực tế: Xử lý sự "lệch pha" cập nhật Trello của thành viên bằng cách nhắc nhở nhẹ nhàng qua nhóm chat; khắc phục lỗi trôi tin nhắn trên Messenger bằng cách tận dụng tính năng Ghim tin nhắn/Ghi chú và ép buộc mọi người phải comment phản biện trực tiếp vào link Google Docs.</li>
+                </ul>
+                <div class="project-link-placeholder">🔗 Đường dẫn minh chứng Drive: https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx</div>
+            </div>
+
+            <!-- BÀI 5 -->
+            <div class="project-row">
+                <h3>
+                    <span>Bài Tập 5: Kỹ nghệ Prompt nâng cao và Thiết kế câu lệnh tối ưu</span>
+                    <span class="project-tag">Bài tập 5</span>
+                </h3>
+                <div class="project-meta">
+                    <strong>Yêu cầu kỹ thuật:</strong> Nghiên cứu sâu cấu trúc phản hồi của LLM, đúc kết mô hình kỹ nghệ Prompt có cấu trúc nhằm kiểm soát logic đầu ra và tối ưu hóa ứng dụng AI trong học tập các bộ môn khoa học tự nhiên.
+                </div>
+                <p class="project-desc">Thông qua các thực nghiệm tương tác sâu, em đã đúc kết được bản phân tích định lượng về hiệu suất câu lệnh. Các prompt có cấu trúc nâng cao luôn mang lại kết quả vượt trội so với câu lệnh thông thường nhờ việc thiết lập ngữ cảnh chặt chẽ và kích hoạt tư duy chuỗi logic (Chain-of-Thought) của AI, giúp phục vụ đắc lực cho việc gỡ lỗi code hay phân tích bài toán phức tạp.</p>
+                <ul class="project-detail-list">
+                    <li>Phân tích kết quả thực nghiệm: Việc cài đặt vai diễn (Role) giúp AI định hình kho từ vựng và tông giọng chuẩn xác; yêu cầu suy nghĩ từng bước giúp loại bỏ lỗi logic, giảm thiểu 90% hiện tượng ảo tưởng dữ liệu; kiểm soát định dạng đầu ra (Markdown, bảng, bullet points) giúp lưu trữ ôn tập mượt mà.</li>
+                    <li>Tổng kết mô hình viết Prompt hiệu quả theo công thức chuẩn C-O-S-T: C - Context (Ngữ cảnh, thiết lập vai trò AI), O - Objective (Mục tiêu, nêu rõ tác vụ cần xử lý), S - Style/Structure (Phong cách/Cấu trúc định dạng đầu ra như bảng hay biểu đồ), T - Tone/Target (Đối tượng người đọc hướng tới).</li>
+                </ul>
+                <div class="project-link-placeholder">🔗 Đường dẫn minh chứng Drive: https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx</div>
+            </div>
+
+        </div>
+
+        <!-- PHẦN 3: TRANG TỔNG KẾT -->
+        <div class="section-title">3. Trang Tổng Kết Học Phần</div>
+        <div class="summary-box">
+            <div class="summary-block">
+                <h4>🌟 Trải nghiệm và cảm nhận cá nhân</h4>
+                <p>Hành trình xây dựng hệ thống Portfolio số mang đến cho em trải nghiệm học tập mang tính chủ động rất cao. Em hiểu được giá trị cốt lõi của việc lưu trữ thông tin trực quan, biến các bài tập thực hành số rời rạc từ các tuần thành một chuỗi khối sản phẩm đồng nhất, chuyên nghiệp và mang tính kết nối chặt chẽ.</p>
+            </div>
+            
+            <div class="summary-block">
+                <h4>📚 Kiến thức và kỹ năng cốt lõi đạt được</h4>
+                <p>Em đã nâng cấp đáng kể năng lực số toàn diện của một sinh viên CNTT: từ việc quản trị hệ thống file cá nhân, thấu hiểu khía cạnh đạo đức học thuật, vận dụng nhuần nhuyễn kỹ nghệ Prompt C-O-S-T đến việc làm chủ các công cụ cộng tác trực tuyến nhóm trực quan. Em đã biết cách áp dụng tư duy logic nhạy bén của lập trình thi đấu và chiến thuật cờ vua để xử lý vấn đề một cách hệ thống, kết hợp tối ưu với AI để tự động hóa và nâng cao hiệu suất học tập.</p>
+            </div>
+
+            <div class="summary-block">
+                <h4>🔥 Điểm tâm đắc nhất & Thách thức đã vượt qua</h4>
+                <p><strong>Điểm tâm đắc:</strong> Tự tay thiết kế cấu trúc Portfolio trực quan, rành mạch dưới dạng một trang web cuộn Single-Page mượt mà, thể hiện rõ màu sắc cá nhân năng động, đam mê công nghệ và đáp ứng hoàn hảo quy chuẩn học thuật khắt khe của nhà trường.</p>
+                <p><strong>Thách thức:</strong> Khó khăn ban đầu nằm ở việc phân phối tác vụ nhóm và tối ưu hóa câu lệnh điều khiển AI theo đúng ý đồ phức tạp, tuy nhiên em đã khắc phục triệt để bằng cách áp dụng phương pháp chia nhỏ mục tiêu, kiểm chứng nguồn độc lập và duy trì tính kỷ luật cá nhân cao.</p>
+            </div>
+        </div>
+
+        <!-- FOOTER -->
+        <footer>
+            <p>© 2026 Nguyễn Anh Duy - Sinh viên UET-VNU</p>
+            <p>Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội</p>
+        </footer>
+
+    </div>
+
+</body>
+</html>
