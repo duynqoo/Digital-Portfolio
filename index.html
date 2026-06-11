@@ -138,7 +138,7 @@
             gap: 10px;
         }
 
-        /* 1. TRANG GIỚI THIỆU */
+        /* 1. TRANG GIỚI THIỆU + CẤU TRÚC FLEXBOX CHO PROFILE */
         .profile-container {
             background: var(--card-bg);
             border-radius: var(--border-radius);
@@ -147,8 +147,38 @@
             border: 1px solid #e2e8f0;
         }
 
+        .profile-layout {
+            display: flex;
+            gap: 40px;
+            align-items: center;
+            margin-bottom: 30px;
+        }
+
+        .profile-image-box {
+            flex-shrink: 0;
+            width: 240px;
+            height: 240px;
+            border-radius: 50%;
+            overflow: hidden;
+            border: 5px solid #ffffff;
+            box-shadow: var(--shadow-lg);
+            background: linear-gradient(135deg, #3b82f6, #06b6d4);
+            padding: 3px;
+        }
+
+        .profile-image-box img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .profile-info {
+            flex-grow: 1;
+        }
+
         .profile-header h2 {
-            font-size: 28px;
+            font-size: 32px;
             color: #1e3a8a;
             margin-bottom: 6px;
         }
@@ -157,7 +187,7 @@
             font-size: 16px;
             color: #06b6d4;
             font-weight: 700;
-            margin-bottom: 20px;
+            margin-bottom: 15px;
             display: inline-block;
             background: #ecfeff;
             padding: 4px 12px;
@@ -168,7 +198,6 @@
             font-size: 15px;
             color: var(--text-muted);
             text-align: justify;
-            margin-bottom: 25px;
         }
 
         .info-grid {
@@ -386,6 +415,7 @@
 
         @media (max-width: 768px) {
             .navbar { flex-direction: column; gap: 15px; }
+            .profile-layout { flex-direction: column; text-align: center; gap: 20px; }
             .project-header { flex-direction: column; align-items: flex-start; gap: 10px; }
             .logo-title { font-size: 28px; }
         }
@@ -401,9 +431,8 @@
 </head>
 <body>
 
-    <!-- THANH MENU ĐIỀU HƯỚNG CÓ NÚT BẤM -->
     <nav class="navbar">
-        <div class="nav-logo">NgDuy Portfolio</div>
+        <div class="nav-logo">DuyNA Portfolio</div>
         <div class="nav-links">
             <a href="#gioi-thieu" class="nav-btn">Giới Thiệu</a>
             <a href="#bai-tap" class="nav-btn">Sản Phẩm Bài Tập</a>
@@ -413,22 +442,27 @@
 
     <div class="container">
         
-        <!-- TIÊU ĐỀ CHÍNH CHUYỂN GRADIENT -->
         <header>
             <div class="logo-title">Digital Portfolio</div>
             <div class="subtitle-course">Học phần: Nhập môn Công nghệ số và Ứng dụng Trí tuệ nhân tạo</div>
         </header>
 
-        <!-- PHẦN 1: TRANG GIỚI THIỆU -->
         <div id="gioi-thieu" class="section-title">📂 1. Trang Giới Thiệu Bản Thân</div>
         <div class="profile-container">
-            <div class="profile-header">
-                <h2>Nguyễn Anh Duy</h2>
-                <div class="profile-major">Mã số sinh viên: 25020086 | Lớp: K70I – IT1 - UET – VNU</div>
+            <div class="profile-layout">
+                
+                <div class="profile-image-box">
+                    <img src="avatar.jpg" alt="Nguyễn Anh Duy Profile Picture">
+                </div>
+
+                <div class="profile-info">
+                    <h2>Nguyễn Anh Duy</h2>
+                    <div class="profile-major">Mã số sinh viên: 25020086 | Lớp: K70I – IT1 - UET – VNU</div>
+                    <p class="profile-text">
+                        Chào thầy cô và các bạn, đây là Portfolio Kỹ thuật số cá nhân của em. Website này được xây dựng dưới dạng Single-Page tinh gọn với hệ thống nút bấm tương tác nhằm tổng hợp, hệ thống hóa toàn bộ chuỗi sản phẩm bài tập thực hành, kiến thức cốt lõi và năng lực số mà em đã tích lũy xuyên suốt học phần. Qua đó phản ánh chân thực tiến trình tiếp cận công nghệ mới, ứng dụng Trí tuệ nhân tạo (AI) một cách khoa học, sáng tạo, hiệu quả và có trách nhiệm của một sinh viên Công nghệ Thông tin tại UET.
+                    </p>
+                </div>
             </div>
-            <p class="profile-text">
-                Chào thầy cô và các bạn, đây là Portfolio Kỹ thuật số cá nhân của em. Website này được xây dựng dưới dạng Single-Page tinh gọn với hệ thống nút bấm tương tác nhằm tổng hợp, hệ thống hóa toàn bộ chuỗi sản phẩm bài tập thực hành, kiến thức cốt lõi và năng lực số mà em đã tích lũy xuyên suốt học phần. Qua đó phản ánh chân thực tiến trình tiếp cận công nghệ mới, ứng dụng Trí tuệ nhân tạo (AI) một cách khoa học, sáng tạo, hiệu quả và có trách nhiệm của một sinh viên Công nghệ Thông tin tại UET.
-            </p>
             
             <div class="info-grid">
                 <div class="info-card">
@@ -450,11 +484,9 @@
             </div>
         </div>
 
-        <!-- PHẦN 2: TRANG DỰ ÁN BÀI TẬP VỚI CÁC LINK DRIVE CHÍNH XÁC TỪ TUẦN 1 - 6 -->
         <div id="bai-tap" class="section-title">💻 2. Trang Sản Phẩm Bài Tập Thành Phần</div>
         <div class="projects-list">
             
-            <!-- BÀI 1 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 1: Thực hành Hệ thống tệp tin và File Explorer</h3>
@@ -472,7 +504,6 @@
                 <a href="https://drive.google.com/drive/folders/1Mej1JcxapjWSlIPJ8EsjZX4sgWK62mVT?usp=sharing" target="_blank" class="btn-drive-link">🔗 Xem Minh Chứng Drive Tuần 1</a>
             </div>
 
-            <!-- BÀI 2 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 2: Thẩm định thông tin và Khai thác tài liệu học thuật</h3>
@@ -490,7 +521,6 @@
                 <a href="https://drive.google.com/drive/folders/1dSp8itcEYJHDfxQDxYVrF1WGXTp1jNmb?usp=drive_link" target="_blank" class="btn-drive-link">🔗 Xem Minh Chứng Drive Tuần 2</a>
             </div>
 
-            <!-- BÀI 3 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 3: Kỹ nghệ Prompt nâng cao và Thiết kế cấu trúc câu lệnh</h3>
@@ -508,7 +538,6 @@
                 <a href="https://drive.google.com/drive/folders/1E-29XizO_PycsQjBeEKAa1embICFfQqZ?usp=drive_link" target="_blank" class="btn-drive-link">🔗 Xem Minh Chứng Drive Tuần 3</a>
             </div>
 
-            <!-- BÀI 4 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 4: Cộng tác số và Quản trị tiến độ dự án Agile/Kanban</h3>
@@ -526,14 +555,13 @@
                 <a href="https://drive.google.com/drive/folders/1vJ_RU1LjwS7S_j0AeAccKqtYICJkPm6n?usp=drive_link" target="_blank" class="btn-drive-link">🔗 Xem Minh Chứng Drive Tuần 4</a>
             </div>
 
-            <!-- BÀI 5 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 5: Sáng tạo nội dung đa phương thức với Generative AI</h3>
                     <span class="project-tag">Tuần 5</span>
                 </div>
                 <div class="project-meta">
-                    <strong>Nội dung cốt lõi:</strong> Kết hợp mô hình ngôn ngữ lớn và mô hình tạo sinh hình ảnh xây dựng chiến dịch truyền thông "Cà phê Di sản" cho thương hiệu Heritage Coffee.
+                    <strong>Nội dung cốt lõi:</strong> Kết hợp mô hình ngôn ngữ lớn và mô hình tạo sinh hình ảnh xây dựng chiến dịch truyền thông "Cà phê Di sản" cho thương hiệu heritage Coffee.
                 </div>
                 <p class="project-desc">Em đã thực hành quy trình phối hợp nhịp nhàng giữa trí tuệ nhân tạo và óc biên tập thủ công của con người. Bằng cách định hướng Google Gemini render bản thảo văn bản sâu sắc và điều phối DALL-E 3 tạo lập hình ảnh độc bản, sản phẩm truyền thông tạo ra đạt tính thẩm mỹ cao và chuẩn mực thông tin thương hiệu.</p>
                 <ul class="project-detail-list">
@@ -544,7 +572,6 @@
                 <a href="https://drive.google.com/drive/folders/17X6dx1WRiSQ1u4SUGVZYsu1ZjYhoekvy?usp=drive_link" target="_blank" class="btn-drive-link">🔗 Xem Minh Chứng Drive Tuần 5</a>
             </div>
 
-            <!-- BÀI 6 -->
             <div class="project-row">
                 <div class="project-header">
                     <h3>Bài Tập Tuần 6: Đạo đức AI và Bản tuyên bố Liêm chính học thuật</h3>
@@ -563,7 +590,6 @@
 
         </div>
 
-        <!-- PHẦN 3: TRANG TỔNG KẾT HỌC PHẦN -->
         <div id="tong-ket" class="section-title">🏅 3. Trang Tổng Kết Học Phần</div>
         <div class="summary-box">
             <div class="summary-block">
@@ -582,13 +608,11 @@
                 <p><strong>Thách thức:</strong> Khó khăn ban đầu nằm ở việc phân rã nhiệm vụ nhóm từ xa và tối ưu câu lệnh điều khiển các mô hình LLM lớn, tuy nhiên em đã khắc phục triệt để bằng phương pháp chia nhỏ mục tiêu cấu trúc prompt và kiểm chứng dữ liệu nguồn độc lập.</p>
             </div>
             
-            <!-- NÚT BẤM KHO TỔNG HỢP -->
             <div class="center-btn-box">
                 <a href="https://drive.google.com/drive/folders/1T8A9tJhjd5WGxBz-PugV2cRrO-qyFRwx?usp=drive_link" target="_blank" class="btn-drive-link btn-total-repo">🗂️ Tổng Kho Minh Chứng Học Phần (Drive Toàn Bộ)</a>
             </div>
         </div>
 
-        <!-- FOOTER TRANG WEB -->
         <footer>
             <p>© 2026 Nguyễn Anh Duy - Sinh viên UET-VNU</p>
             <p>Trường Đại học Công nghệ, Đại học Quốc gia Hà Nội</p>
